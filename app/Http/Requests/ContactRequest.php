@@ -1,0 +1,24 @@
+<?php
+
+namespace App\Http\Requests;
+
+use Illuminate\Contracts\Validation\ValidationRule;
+use Illuminate\Foundation\Http\FormRequest;
+
+class ContactRequest extends FormRequest
+{
+    public function authorize(): bool
+    {
+        return true;
+    }
+
+    public function rules(): array
+    {
+        return [
+            'firstname'  => 'required|string|max:255',
+            'secondname' => 'required|string|max:255',
+            'email'      => 'required|email|max:255',
+            'comment'    => 'required|string',
+        ];
+    }
+}
